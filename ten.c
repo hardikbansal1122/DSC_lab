@@ -1,0 +1,108 @@
+#include <stdio.h>
+
+#define MAX 20
+
+int heap[MAX];
+int size = 0;
+
+void insert(int x);
+void deleteMax();
+void display();
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf("\n--- Max Heap Menu ---\n");
+        printf("1. Insert\n");
+        printf("2. Delete Max\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter element: ");
+                scanf("%d", &x);
+                insert(x);
+                break;
+
+            case 2:
+                deleteMax();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+}
+
+void insert(int x) {
+    int i, temp;
+
+    if (size == MAX) {
+        printf("Heap is full\n");
+        return;
+    }
+
+    i = size;
+    heap[size++] = x;
+
+    while (i > 0 && heap[(i - 1) / 2] < heap[i]) {
+        temp = heap[i];
+        heap[i] = heap[(i - 1) / 2];
+        heap[(i - 1) / 2] = temp;
+        i = (i - 1) / 2;
+    }
+}
+
+void deleteMax() {
+    int i = 0, temp;
+
+    if (size == 0) {
+        printf("Heap is empty\n");
+        return;
+    }
+
+    printf("Deleted element: %d\n", heap[0]);
+    heap[0] = heap[--size];
+
+    while (1) {
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+        int largest = i;
+
+        if (left < size && heap[left] > heap[largest])
+            largest = left;
+        if (right < size && heap[right] > heap[largest])
+            largest = right;
+
+        if (largest != i) {
+            temp = heap[i];
+            heap[i] = heap[largest];
+            heap[largest] = temp;
+            i = largest;
+        } else
+            break;
+    }
+}
+
+void display() {
+    if (size == 0) {
+        printf("Heap is empty\n");
+        return;
+    }
+
+    printf("Heap elements: ");
+    for (int i = 0; i < size; i++)
+        printf("%d ", heap[i]);
+    printf("\n");
+}
